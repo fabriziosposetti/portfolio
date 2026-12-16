@@ -1,0 +1,275 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font-family: $font-body;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+// Ambient background: faint grid plus two slow-drifting glows
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient($border 1px, transparent 1px),
+    linear-gradient(90deg, $border 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 46vw;
+    height: 46vw;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+
+  &::before {
+    top: -18vw;
+    left: -8vw;
+    background: radial-gradient($accent, transparent 65%);
+  }
+
+  &::after {
+    top: 10vw;
+    right: -14vw;
+    background: radial-gradient(#3b6cff, transparent 65%);
+    opacity: 0.22;
+    animation-delay: -11s;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vw, 4vw) scale(1.15);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-display;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.container {
+  width: min($container, 100% - 48px);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 120px 0;
+
+  @include md {
+    padding: 84px 0;
+  }
+}
+
+.section-head {
+  margin-bottom: 56px;
+
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: $font-display;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $accent;
+
+  &::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+.accent {
+  color: $accent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.3s $ease, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+
+  .icon {
+    transition: transform 0.3s $ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    .icon {
+      transform: translateX(3px);
+    }
+  }
+
+  &-primary {
+    background: $accent;
+    color: #111;
+    box-shadow: 0 10px 30px -10px rgba($accent, 0.6);
+
+    &:hover {
+      box-shadow: 0 16px 40px -12px rgba($accent, 0.8);
+    }
+  }
+
+  &-ghost {
+    border-color: $border-strong;
+    background: rgba(255, 255, 255, 0.03);
+
+    &:hover {
+      border-color: $accent;
+    }
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $muted;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border;
+}
+
+// Card with a soft glow that follows the cursor (see js/main.js)
+.card {
+  position: relative;
+  background: linear-gradient(180deg, $surface-2, $surface);
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.4s $ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba($accent, 0.12),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: rgba($accent, 0.35);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+// Scroll reveal
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s $ease, transform 0.9s $ease;
+  transition-delay: var(--delay, 0s);
+
+  &.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 3px;
+  border-radius: 6px;
+}

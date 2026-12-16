@@ -1,0 +1,29 @@
+// Design tokens. The yellow accent is kept from the original site.
+$bg: #0a0b0f;
+$surface: #111319;
+$surface-2: #171a22;
+$border: rgba(255, 255, 255, 0.08);
+$border-strong: rgba(255, 255, 255, 0.16);
+$text: #ecedf1;
+$muted: #9ba1ae;
+$accent: #eece1a;
+$accent-soft: rgba(238, 206, 26, 0.14);
+
+$font-display: 'Space Grotesk', system-ui, sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$radius: 18px;
+$container: 1120px;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+@mixin md {
+  @media (max-width: 860px) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: 560px) {
+    @content;
+  }
+}
