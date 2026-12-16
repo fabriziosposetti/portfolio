@@ -310,13 +310,24 @@
     }
   }
 
+  &.current .dot {
+    background: $accent;
+    animation: pulse 2.4s ease-out infinite;
+  }
+
   header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 6px 16px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
   }
 
   h3 {
@@ -329,9 +340,34 @@
     font-size: 0.95rem;
   }
 
+  .when {
+    font-size: 0.88rem;
+    color: $muted;
+    padding-top: 4px;
+  }
+
   p {
     color: $muted;
     margin-bottom: 16px;
+  }
+
+  ul {
+    margin: 0 0 18px;
+    padding-left: 1.2em;
+    color: $muted;
+
+    li {
+      margin-bottom: 8px;
+
+      &::marker {
+        color: $accent;
+      }
+    }
+
+    strong {
+      color: $text;
+      font-weight: 600;
+    }
   }
 
   .chips {
@@ -350,6 +386,15 @@
   overflow: visible;
 }
 
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($accent, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba($accent, 0);
+  }
+}
+
 // ---------- Projects ----------
 .projects {
   display: grid;
@@ -364,6 +409,51 @@
 .project {
   display: flex;
   flex-direction: column;
+
+  // Highlighted current project: full width, art beside the text
+  &.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+
+    .project-art {
+      flex: 0 0 42%;
+      height: auto;
+      min-height: 280px;
+      border-bottom: 0;
+      border-right: 1px solid $border;
+    }
+
+    .project-body {
+      padding: 36px 40px;
+      justify-content: center;
+    }
+
+    @include md {
+      flex-direction: column;
+
+      .project-art {
+        min-height: 200px;
+        border-right: 0;
+        border-bottom: 1px solid $border;
+      }
+
+      .project-body {
+        padding: 28px 30px 30px;
+      }
+    }
+  }
+
+  .tag {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: $accent;
+    background: $accent-soft;
+  }
 
   &:hover {
     transform: translateY(-6px);
