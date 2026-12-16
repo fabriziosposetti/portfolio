@@ -5,15 +5,11 @@
   "main": "index.js",
   "homepage": "https://fabriziosposetti.github.io/portfolio",
   "scripts": {
-    "sass": "node-sass -w scss/ -o dist/css/ --recursive",
-    "deploy": "gh-pages -d dist"
+    "sass": "node-sass -w scss/ -o docs/css/ --recursive"
   },
   "author": "Fabrizio Sposetti",
   "license": "MIT",
   "dependencies": {
     "node-sass": "^4.10.0"
-  },
-  "devDependencies": {
-    "gh-pages": "^2.1.1"
   }
 }
